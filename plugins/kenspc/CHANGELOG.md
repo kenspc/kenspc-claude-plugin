@@ -9,12 +9,35 @@
 > authoritative source, see git log between commits `871c7e3` (initial,
 > 2026-03-29) and `7328cec` (v1.5.0 docs, 2026-05-04).
 
-## 4.15.1 — unreleased
+## 4.15.1 — 2026-12-22
 
 Prompt-text fixes from a 2026-12-22 audit of every skill, agent, command,
 and shared file against the current model and the files' own agreement
 with each other. No new agent, command, CONTEXT key, or `## Autopilot`
 field, and every skill keeps `version: 3.0.0`.
+
+Two of the changes were compared with 4.15.0 in headless runs of the agent
+alone. regression-verifier, given a review whose fix was wrong or half done
+while the test suite passed, failed row 5 in three runs of three and passed
+it for a correct fix; the 4.15.0 text reported the same half-done fix under
+row 1. plan-document-reviewer fixed all six errors planted in a plan, in two
+runs of each version. The guide and task document reviewers were not run.
+
+Release smoke: rows 6, 7, and 11, with the row-11 self-tests of both drivers.
+Rows 6 and 11 pass; row 11 shows the autopilot's copy of its `SKILL.md`
+made, byte for byte. Row 7 fails on the known issue below, and the
+maintainer released with it. Reading the text again after a compaction was
+not exercised, since no smoke run was compacted.
+
+### Known issues
+
+- **task-review may leave out progress lines.** The row 7 run printed
+  neither `Reviewers returned — …` nor `code-fixer returned — …`, so the
+  counts showed only in the final report, which was complete, as were the
+  fixes. The smokes of 4.11.0 and 4.12.0 met missing or misformatted lines
+  too. That this release did not cause it is a reading: it changed one
+  sentence of the reason beside the rule, and task-implement, with the same
+  change, printed all three lines in row 6.
 
 ### Changed
 

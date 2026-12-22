@@ -833,3 +833,12 @@ rather than requests for a change.
     task IN PROGRESS, departing from task-implement's "more than 12
     incomplete tasks" slicing rule (reports-pages, 16 Oct; ui-alignment-2,
     22 Oct).
+50. task-review's progress lines, left out again. The 4.15.1 release smoke's
+    row 7 (one headless run, 22 Dec 2026) printed neither `Reviewers
+    returned —` nor `code-fixer returned —`, only the regression-verifier
+    line, and the release went out with it as a known issue. 4.11.0 fixed
+    the lines in task-implement and 4.12.0 in task-review, both by wording,
+    and the wording did not hold. In the run, code-fixer's dispatch and
+    regression-verifier's each followed the earlier return with no text
+    between. First measure how often it happens, on the 4.15.0 text too,
+    since one run cannot tell variance from a regression.
