@@ -213,12 +213,16 @@ bash scripts/check-all.sh --self-test
 
 This repo dogfoods the plugin's chain. Under `docs/`, briefs land in
 `briefs/`, plans in `plans/`, task documents in `tasks/`, and dry-run
-transcripts in `dry-runs/`; the first three are often absent, since git
-keeps no empty directory. These are transient — completed plans and task documents
-are deleted once shipped, so an empty directory or a missing document named
-by an old commit is normal. Three documents are permanent:
-`docs/release-checklist.md`, `docs/roadmap.md` (an item leaves it when it
-ships), and `docs/dry-runs/README.md`.
+transcripts in `dry-runs/`. The first three are transient: plans and task
+documents are deleted once shipped, so an absent directory or document is
+normal. `docs/release-checklist.md` and `docs/dry-runs/README.md` are permanent.
+
+## Backlog
+
+Planned work and problems are GitHub Issues, labeled `bug`, `enhancement`,
+`debt`, and `found-by-agent`; search before opening one, close it when it ships.
+An autopilot worker, whose rails deny `gh`, lists its finds in its report. The
+repository is public: an issue names no private project, local path, or client.
 
 ## Durable documents
 
@@ -233,7 +237,6 @@ documents a Doc-sync task keeps current.
 | `CLAUDE.md` | The `@AGENTS.md` import and the rules specific to Claude Code sessions | A Claude Code-specific rule changes |
 | `plugins/kenspc/CHANGELOG.md` | Per-release record of what was added, changed, fixed, or removed | Every change that ships, under the next version's heading |
 | `docs/release-checklist.md` | Pre-flight mechanical checks and the smoke checklist run before tagging | A guard or self-test count changes, or an entry point gains behavior the smoke test should exercise |
-| `docs/roadmap.md` | Planned work not yet shipped | An item is planned, or ships (it then leaves the file) |
 | `docs/dry-runs/README.md` | The dry-run report label-vocabulary convention | The dry-run report convention changes |
 | `plugins/kenspc/references/plan-document-example.md` | An example plan document, the reference for `generate-plan`'s output | The plan format `generate-plan` produces changes |
 | `plugins/kenspc/references/task-document-example.md` | An example task document users copy, including the Implementation notes block and the Doc-sync task | The task-document format `generate-task` writes or `task-implementer` reads changes. Its Task 6 is `generate-task`'s Doc-sync Task template filled in, so a change to that template changes Task 6 in the same commit |
