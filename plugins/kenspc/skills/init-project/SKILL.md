@@ -768,8 +768,8 @@ marketplace's `installLocation` — declares its `lspServers`: for each, the
 `command` it runs, which is the language server, and under
 `extensionToLanguage` the file extensions it serves, which tell its
 language. Whether a server's command is on the PATH is looked up as Phase 0
-looks up a stack's tools. Why at run time: thirteen LSP plugins exist today
-and the set changes, so a table here would go stale without an error, for
+looks up a stack's tools. Why at run time: the set of LSP plugins changes,
+so a table here would go stale without an error, for
 the reason Phase 3 names no generator command. When the list or the
 catalog cannot be read, or holds no plugin for a language, that app gets
 no entry, and the final message says so.

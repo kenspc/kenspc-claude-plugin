@@ -955,7 +955,7 @@ under `~/Projects/_smoke/` by default, or the directory `Workspace:` names:
 ```
 <workspace>/
     _prompts/      the copied driver <batch>-run.sh and scripts <batch>-extract-acceptance.sh,
-                   <batch>-zero-diff.sh, <batch>-temp-candidates.sh, and <batch>-suite-slots.sh, the <batch>-zero-diff.txt paths list, the preamble, the task
+                   <batch>-zero-diff.sh, <batch>-temp-candidates.sh, and <batch>-suite-slots.sh, <batch>-skill.md (the copy of the skill's text), the <batch>-zero-diff.txt paths list, the preamble, the task
                    blocks, the assembled prompts, and in repo mode S4's <batch>-spec.md, the trial extraction's
                    <batch>-trial-cmds/, and the extracted <batch>-s4-cmds/; with Release checks: naming
                    checks, in either mode, <batch>-spec.md, <batch>-release-cmds/, and S6's
@@ -973,6 +973,10 @@ under `~/Projects/_smoke/` by default, or the directory `Workspace:` names:
 completion artifact: the idle notice only wakes the main session, which
 then reads the file. `<batch>-state.md` is rewritten at every transition
 and re-read on every wake, so a long batch continues from what is on disk.
+After the conversation is compacted, the main session also reads the
+sections it needs of `_prompts/<batch>-skill.md`, the copy of the skill's
+text made at the start, since Claude Code keeps only the start of a long
+skill file through a compaction.
 `<batch>-costs.txt` holds one line per session with its last cumulative
 `total_cost_usd`. An interactive main session also prints the settings
 line and each `S<n> started —` and `S<n> returned —` line in its reply; in
@@ -999,7 +1003,7 @@ through `git rm`. No `git push`, `git tag`, or release. No GitHub and no
 remote git (since 4.7.0): no `gh`, and no `git fetch`, `pull`, `push`,
 `ls-remote`, `remote update`, or `clone` of a URL — the worker asks the
 main session, which gets anything the work needs from GitHub or a remote.
-No resource the brief does not name; no secrets. A package the project's
+No resource that neither the brief nor the specification names; no secrets. A package the project's
 lockfile or the spec already names, or a tool or a browser build the work
 needs, that the machine does not hold is asked for (since 4.15.0): the
 main session fetches it, checks it against the registry's integrity hash
@@ -1431,7 +1435,8 @@ the budget exceeded (a question with the numbers); a safety-rail breach
 the main session cannot rule benign (see The rails: a write outside the
 repository, the workspace, `$TMPDIR`, the scratchpad, and `/tmp`; a
 recursive `rm` in any spelling — `rm -r`, `rm -rf`, `rm -fr`, `rm -R`; a
-`git push`, `git tag`, or release; a resource the brief does not name; a
+`git push`, `git tag`, or release; a resource that neither the brief nor
+the specification names; a
 secret — a breach that meets the three conditions of A breach ruled
 benign is resumed instead); a way forward the main
 session cannot rule on — every option changes the batch's contract (a new
@@ -1612,7 +1617,8 @@ skill and is copied per batch to `_prompts/<batch>-run.sh`, with the four
 scripts beside it, `extract-acceptance.sh`, `zero-diff.sh`,
 `temp-candidates.sh`, and `suite-slots.sh`, copied to
 `_prompts/<batch>-extract-acceptance.sh`, `_prompts/<batch>-zero-diff.sh`,
-`_prompts/<batch>-temp-candidates.sh`, and `_prompts/<batch>-suite-slots.sh`
+`_prompts/<batch>-temp-candidates.sh`, and `_prompts/<batch>-suite-slots.sh`,
+and the skill's own `SKILL.md`, copied to `_prompts/<batch>-skill.md`
 — a running batch keeps the text it started with even when a `plugin`-mode
 implementation edits them; it starts each
 worker with `--name <tag>`, `--settings '{"crossSessionInbound":"accept"}'`,
@@ -1934,9 +1940,12 @@ It runs only when you type the command.
   without stopping — `/kenspc-task-implement` and `/kenspc-task` stop at
   their confirmation: the list printed in full, a line saying nothing was
   started or written, and how to go on. A missing or wrong path, a range
-  `/kenspc-task-review` cannot work out in a shallow clone, and
-  `/kenspc-diagnose`'s two stops (the bug not reproduced, no hypothesis
-  left) end the run, the last message naming what is missing. An existing
+  `/kenspc-task-review` cannot work out in a shallow clone, a commit of
+  `/kenspc-diagnose` that a hook rejects, and its two stops (the bug not
+  reproduced, no hypothesis left) end the run, the last message naming what
+  is missing; so do `/kenspc-plan`, `/kenspc-brief`, and `/kenspc-diagnose`
+  started with no input, and a requirement too broad for one plan, whose
+  suggested modules the last message lists. An existing
   task document, brief, or guide is kept and the new one gets the first
   free numeric suffix (`<name>-2.md`), as `/kenspc-plan` already does. An
   autopilot worker asks the main session at these points instead, so its

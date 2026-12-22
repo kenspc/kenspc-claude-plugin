@@ -62,6 +62,8 @@ $ARGUMENTS format: ROUGH_IDEA
   even a single noun phrase ("notification system").
 
 If no arguments are provided, ask the user what idea they want to think through.
+In a session that cannot ask (a system reminder to work without stopping), the
+run ends: its last message says the idea is missing.
 
 ## Phase 1: Discover
 

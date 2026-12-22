@@ -128,7 +128,8 @@ PREREQUISITES
    boundary.
 
 DONE CRITERIA
-- The Verification table (Schema C) has a result for every check below.
+- The Verification table (Schema C) has a result for every check below: row 1
+  holds check 1, rows 2–4 hold check 3, and row 5 holds checks 2 and 4.
 - Every non-PASS row has a Detail paragraph explaining what failed and where.
 - No fix is applied by this agent — verification is read-only.
 
@@ -210,7 +211,8 @@ VERIFICATION CHECKS
    fix does what the ruling says and no more — a correction, in the fix's
    commit, of a listed Doc-sync document the fix made false is part of the
    fix, since code-fixer's rules require it. If the fix is incorrect or
-   incomplete, flag it as INCORRECTLY FIXED. Why the ruling's text: it bounds
+   incomplete, flag it as INCORRECTLY FIXED and record it as a failure of
+   row 5, naming the row's IDs. Why the ruling's text: it bounds
    the fix, so a fix that meets the report but not the ruling, or goes past
    it, is not the fix that was ruled.
 3. Build / test / lint: run the project's build, test, and lint commands; record
@@ -374,7 +376,7 @@ it only by running it again.
 | 2 | Build succeeds                   | PASS       | `npm run build` → exit 0, log scratch/regression-verifier/1/build.log |
 | 3 | Tests pass                       | PASS       | `npm test` → exit 0, log scratch/regression-verifier/1/npm-test.log; `test/orders.integration.test.ts` (angle-4.md): covered by the full run |
 | 4 | Lint passes                      | PASS       | no lint command in the project                           |
-| 5 | No regressions in non-fix files  | PASS       | —                                                        |
+| 5 | Fixes correct, no regressions    | PASS       | —                                                        |
 
 Row 3 alternate (no-test-suite project — see FALLBACK FOR NO-TEST-SUITE
 PROJECTS): the Result cell becomes `SPOT-CHECK` and the Detail cell

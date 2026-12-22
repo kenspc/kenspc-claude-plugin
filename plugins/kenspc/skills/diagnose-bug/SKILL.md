@@ -95,7 +95,9 @@ $ARGUMENTS format: BUG
   with `/` too.
 
 If no arguments are provided, ask the user what they observed and how to
-trigger it.
+trigger it. In a session that cannot ask (a system reminder to work without
+stopping), the run ends: its last message says the bug description is
+missing.
 
 ## Phase 1: Reproduce
 
@@ -154,6 +156,9 @@ that runs the test suite rejects the reproduction commit every time, since
 the test fails by design, and then rejects the task document's commit while
 that test is in the tree; committing past such a hook is the user's
 decision, and the run continues from the commit once the user has made it.
+In a session that cannot ask (a system reminder to work without stopping),
+the run ends there: its last message gives the error and names the file
+left uncommitted.
 Why: the hook encodes the project's rules, and a bypass the user did not
 choose changes how their repository is guarded.
 
@@ -336,7 +341,8 @@ same `<name>` names the tier-3 brief and the run directory's
 **Conflict check**: if a file already exists at the target path, ask the
 user: overwrite, create alongside (with a suffix), or cancel. In a session
 that cannot ask (a system reminder to work without stopping), create
-alongside with a numeric suffix (`<name>-2.md`) and say so in the final
+alongside with the first numeric suffix for which no file exists
+(`<name>-2.md`, then `<name>-3.md`, …) and say so in the final
 message. Why: an overwrite nobody chose can destroy a document the user
 still needs, and a brief is never committed, so an overwritten one is gone.
 

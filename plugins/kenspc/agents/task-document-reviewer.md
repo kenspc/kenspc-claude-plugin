@@ -172,7 +172,6 @@ For each angle, in order:
   changed and why.
 - Plan-level issue → record under Plan-Level Concerns (do not modify the
   plan); record what was noted and why.
-- After fixing, re-read changed sections to confirm correctness.
 - Proceed to the next angle.
 
 STUCK HANDLING

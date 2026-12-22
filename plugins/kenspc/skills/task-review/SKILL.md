@@ -15,6 +15,12 @@ argument-hint: "[path-to-task-file] [custom instructions]"
 Parallel multi-angle code review with automated fix and regression
 verification.
 
+When the conversation is compacted during a run, read
+`${CLAUDE_PLUGIN_ROOT}/skills/task-review/SKILL.md` again from the step the
+run has reached before going on. Why: Claude Code keeps only the start of a
+long skill file through a compaction, and the report and verdict rules are
+at the end of this one.
+
 ## Trigger Phrases
 
 Use this skill when the user says: "review my code", "code review", "review
@@ -264,15 +270,8 @@ CUSTOM_INSTRUCTIONS construction:
      that the agent should treat as load-bearing context).
   4. Style preferences expressed in conversation (e.g., hobby pace,
      surgical fixes only, no scope creep).
-- If none of the four apply to this session, retain "N/A". The
-  `only when ... applicable` and N/A-fallback wording are intentional:
-  they avoid the agent inventing content to populate the field.
-
-Note: this construction guidance covers how the dispatching SKILL fills
-the CUSTOM_INSTRUCTIONS field value at dispatch time. The 5 reviewer
-agents (requirements / edge-case / quality / bug / test) each have a
-"CUSTOM INSTRUCTIONS" section in their body that is byte-identity
-locked across all 5 — that section is not edited here.
+- If none of the four apply to this session, retain "N/A" rather than
+  inventing content to populate the field.
 
 ### Step 3: Dispatch parallel review agents
 
@@ -410,7 +409,7 @@ agents' replies are already there as their results, so a table printed
 between dispatches is paid for again when the final report prints it. The
 user following the run needs to know which agent returned, its counts, and
 where its report is; the fixed form, opening with the agent's name, is what
-the release checklist finds in the trace.
+a search over the trace finds.
 
 Print each of these lines as plain text, its own line, without the
 backticks this file sets it in, and print it as soon as its agent — or
@@ -686,8 +685,8 @@ included, and Schema C with each Detail cell as the agent wrote it, its
 command, exit code, and log path kept. A pointer to an earlier message, a
 renamed column, or a shortened line or cell is not a rendering. Why: the
 final report is read alone — a headless run returns only the text after its
-last tool call, and an autopilot worker's report is that text — and the
-release checklist reads each log a Schema C row names. Two final reports
+last tool call, and an autopilot worker's report is that text — and a
+reader confirms a Schema C row by opening the log it names. Two final reports
 dropped log paths the agents had given: one from the `Final checks:` line,
 one from the test row's Detail.
 

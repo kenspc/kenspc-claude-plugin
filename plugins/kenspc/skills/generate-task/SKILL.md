@@ -72,7 +72,7 @@ instruction files are its CLAUDE.md and AGENTS.md files — at the root, in
 - Files each task creates or modifies are identified up front.
 - Task sizing is XS, S, or M; L tasks have been broken further; XL is
   rejected (the Doc-sync task is exempt; see Task Sizing Guidelines).
-- Each task touches a manageable scope of files (around 8 or fewer is the
+- Each task touches a manageable scope of files (around 5 or fewer is the
   default; more requires explicit justification; the Doc-sync task is
   exempt).
 - The Doc-sync task follows the plan's Documentation impact element. When

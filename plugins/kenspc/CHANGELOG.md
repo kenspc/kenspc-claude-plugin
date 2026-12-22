@@ -9,6 +9,64 @@
 > authoritative source, see git log between commits `871c7e3` (initial,
 > 2026-03-29) and `7328cec` (v1.5.0 docs, 2026-05-04).
 
+## 4.15.1 — unreleased
+
+Prompt-text fixes from a 2026-12-22 audit of every skill, agent, command,
+and shared file against the current model and the files' own agreement
+with each other. No new agent, command, CONTEXT key, or `## Autopilot`
+field, and every skill keeps `version: 3.0.0`.
+
+### Changed
+
+- **autopilot, task-review, and task-implement read their own text again
+  after a compaction.** Claude Code keeps only the first 5,000 tokens of
+  an invoked skill through a compaction, so the later phases' rules, the
+  report templates, and the verdict rules left the conversation while the
+  state file or the run directory stayed. The autopilot's Phase 0 now
+  copies its `SKILL.md` to `_prompts/<batch>-skill.md` beside the scripts,
+  and the main session reads from the copy, since a plugin-mode S3 may
+  edit the shipped file; the two review skills read the shipped file.
+  From Claude Code's documentation; no run was seen to fail this way.
+- **generate-task's default for the files one task touches is about 5, not
+  8.** The sizing table calls 5–8 files an L task and says to break it
+  down, and the DONE criteria admit only XS, S, and M. The maintainer
+  ruled the direction.
+- **The autopilot preamble's resource rail names the specification beside
+  the brief**: "No resource that neither the brief nor the specification
+  names". A batch started from a spec has no brief, so read as written the
+  rail allowed it no resource at all. The maintainer ruled the wording.
+- **The plan, guide, and task document reviewers no longer re-read each
+  section after fixing it.** The step named nothing to check; the next
+  angle still reads the document with the fixes in it.
+- **The reasons for the fixed English lines no longer name the release
+  checklist.** task-review, task-implement, and the autopilot run in
+  projects that have no such file. The lines themselves are unchanged, and
+  the checklist finds them as before.
+
+### Fixed
+
+- **regression-verifier's Schema C has a place for a wrong fix.** Its table
+  had no row for check 2, fix correctness, and row 5 read "No regressions
+  in non-fix files" while check 4 reads the files the fixes touched; a
+  verifier in the 4.15.0 batch reported an incomplete fix under row 5 and
+  said it did not belong there. Row 5 now reads "Fixes correct, no
+  regressions", holds checks 2 and 4, and an INCORRECTLY FIXED row fails
+  it.
+- **Five more questions say what a session that cannot ask does**:
+  generate-plan, generate-brief, and diagnose-bug started with no
+  arguments, generate-plan's requirement too broad for one plan, and
+  diagnose-bug's rejected commit. Each ends the run with what is missing
+  in its last message.
+- **diagnose-bug takes the first free numeric suffix** when its document's
+  path is taken, as the other skills do; it named only `<name>-2.md`, which
+  may exist too.
+- **task-implement's Closure Wording Boundary no longer offers a second
+  closing line.** It listed `Proceeding to Phase 2.` beside the line Step 5
+  requires word for word. The rule and its reason stay.
+- **Notes to the plugin's maintainer are out of the CUSTOM_INSTRUCTIONS
+  guidance** in task-review and task-implement, and init-project no longer
+  states how many LSP plugins exist.
+
 ## 4.15.0 — 2026-10-30
 
 The autopilot reads its acceptance commands more carefully, gains release

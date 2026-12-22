@@ -125,8 +125,6 @@ FIXING RULES
 - Preserve the plan's original structure and style.
 - When committing, stage only the plan document — do not sweep unrelated
   working-tree changes into the review commit.
-- After fixing, re-read the changed sections to confirm the fix is correct
-  and does not introduce new issues.
 
 PROCESSING APPROACH
 For each angle, in order from 1 to 4:
@@ -135,8 +133,6 @@ For each angle, in order from 1 to 4:
 - Objective issue → fix in the plan and commit; record what changed and why.
 - Subjective concern → add to Risks / Open Questions and commit; record what
   was noted and why.
-- After all fixes for this angle, re-read affected sections to verify
-  correctness.
 - Proceed to the next angle (which sees the fixes you just made).
 
 STUCK HANDLING

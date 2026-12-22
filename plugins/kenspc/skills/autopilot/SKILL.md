@@ -73,6 +73,15 @@ standalone reviews took about 45% of all S3b time and reported no HIGH
 finding; every HIGH the standalone reviews reported fell in a batch the
 condition still sends to S3b.
 
+**After a compaction.** Once this conversation has been compacted, and
+before acting on the state file's `next:` line, read in
+`<workspace>/_prompts/<batch>-skill.md` — the copy of this file Phase 0
+makes — the section that action falls under and § The stop conditions. Why:
+Claude Code keeps only the start of a long skill file through a
+compaction, so the state file survives while the later phases' rules do
+not. Why the copy: a plugin-mode S3 may edit the shipped file, and a
+running batch keeps the text it started with.
+
 ## Trigger Phrases
 
 Use this skill when the user hands over **a whole batch to run unattended to
@@ -173,7 +182,8 @@ carry the line. Why: nothing downstream reads a headless session's reply
 (Templates § The settings line).
 
 **Constraints**: this phase writes only under the workspace and `$TMPDIR` —
-the driver copy, its self-test files, the four script copies, the
+the driver copy, its self-test files, the four script copies, the copy of
+this file, the
 temp folder's before list, the `Zero diff:` paths file, the trial
 extraction's spec copy and `<batch>-trial-cmds/`, the release checks'
 `<batch>-release-cmds/`, the state file —
@@ -362,6 +372,7 @@ the whole tree; `$TMPDIR` is for anything else.
   _prompts/     the copied driver <batch>-run.sh and scripts
                 <batch>-extract-acceptance.sh, <batch>-zero-diff.sh,
                 <batch>-temp-candidates.sh, <batch>-suite-slots.sh,
+                <batch>-skill.md (the copy of this file),
                 <batch>-zero-diff.txt, <batch>-preamble.md, <batch>-<tag>-task.md,
                 the assembled <batch>-<tag>.md, <batch>-spec.md (repo
                 mode, and in plugin mode when Release checks: names
@@ -404,7 +415,10 @@ driver is copied — a plugin-mode S3 may edit the shipped scripts, and a
 running batch keeps the text it started with — and so S4 runs the same
 copy as the main session, by the workspace path its task block names; the
 wrapper copy is also the path every worker's wrapper line and the rails
-hook's deny reason name.
+hook's deny reason name. This file is copied beside them, from
+`${CLAUDE_PLUGIN_ROOT}/skills/autopilot/SKILL.md` to
+`_prompts/<batch>-skill.md`, the copy the main session reads after a
+compaction.
 
 Before the driver's self-test, and so before anything of the batch is
 written there, the main session records the temp folder — `${TMPDIR:-/tmp}`
@@ -2640,9 +2654,10 @@ git rm. No git push, no git tag, no release. No GitHub and no remote
 git: no gh, and no git fetch, pull, push, ls-remote, remote update, or
 clone of a URL — ask <main name>, which gets anything the work needs from
 GitHub or a remote; the rails hook denies those calls, and a denial is not
-a breach. No resource the brief does not name — no database, no network
-service. A package the project's lockfile or the spec already names, or a
-tool or a browser build the work needs, that the machine does not hold,
+a breach. No resource that neither the brief nor the specification names —
+no database, no network service. A package the project's lockfile or the
+spec already names, or a tool or a browser build the work needs, that the
+machine does not hold,
 you ask <main name> for as § 1 says; <main name> fetches it and answers
 with a local path. That is a route, not a new rail. A package neither
 names is a new dependency, which stays the main session's stop condition
@@ -3606,7 +3621,7 @@ the user reads the settings there before any session is paid for, and
 sees each launch and return as its step happens, while the state file is
 rewritten whole at every transition and keeps no history of them. The
 ordered record on disk is the driver's `start` and `end` lines in
-`<batch>-timeline.log`, and the release checklist reads that and the
+`<batch>-timeline.log`, and a later check of the run reads that and the
 state file, not the reply.
 
 In a headless main session (The wait path decides which) the state file
@@ -3614,7 +3629,7 @@ and the timeline are the record: the settings line, the launch lines, and
 the return lines are required there, not in the reply. Why: nobody reads
 a headless session's reply as its steps happen, and two batches' headless
 main sessions left the settings line and the return lines out of their
-replies with nothing downstream missing them — the release checklist
+replies with nothing downstream missing them — a later check of the run
 reads the state file and the timeline.
 
 ### The stop conditions
@@ -3922,8 +3937,8 @@ later run of the same batch reads where this one stopped.
   who has said which language to reply in has already decided.
 - The fixed lines — the settings line, the launch and return lines, the
   question and answer first lines, the stop and finish lines, the report
-  headings — are in English whatever the conversation's language. Why: the
-  release checklist and the acceptance grep for them.
+  headings — are in English whatever the conversation's language. Why: a
+  search over the trace finds a run's steps and its end by these exact lines.
 - No `git push`, no `git tag`, no release, in this session or any worker.
 
 ## Phase transitions

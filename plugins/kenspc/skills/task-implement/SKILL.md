@@ -13,6 +13,12 @@ argument-hint: <path-to-task-file>
 Automated task implementation via subagent, followed by an unconditional
 automatic code review.
 
+When the conversation is compacted during a run, read
+`${CLAUDE_PLUGIN_ROOT}/skills/task-implement/SKILL.md` again from the step
+the run has reached before going on. Why: Claude Code keeps only the start
+of a long skill file through a compaction, and the review phase and the
+verdict rules are at the end of this one.
+
 ## Trigger Phrases
 
 Use this skill **only** when the user explicitly requests automated batch
@@ -338,9 +344,9 @@ Proceeding to code review.
 
 Keep the last line, `Proceeding to code review.`, in English exactly as
 written, whatever language the conversation uses; the lines before it
-follow the conversation language. Why: the release checklist finds this
-boundary by grepping the trace for that line, the same way Schema labels
-stay fixed.
+follow the conversation language. Why: a search over the run's trace finds
+the phase boundary by that exact line, the same way Schema labels stay
+fixed.
 
 If every task in the Schema D table is BLOCKED, replace the last line with
 "All tasks blocked. Skipping code review." and skip directly to Phase 2
@@ -351,26 +357,12 @@ Full implementation details appear in the final report (Phase 2 Step 4).
 
 #### Closure Wording Boundary
 
-Phase-internal progress is not the same as workflow-level closure.
 Phase 1 → Phase 2 is a transition, not the end of the
-`/kenspc-task-implement` invocation — phrasing the Phase 1 wrap-up as if
-the whole workflow has finished causes the orchestrator (and the user)
-to treat the run as done and skip the unconditional review.
-
-Announce the Phase 1 wrap using these template phrasings:
-
-- `Implementation phase complete.` — the existing Step 5 template
-  phrasing above; this announces Phase 1 wrap, not the whole workflow.
-- `Proceeding to Phase 2.` / `Proceeding to code review.`
-- Per-task completion notes ("Task 1 done") inside the implementer
-  agent's work.
-
-Wording that reads as the entire invocation having finished belongs
-after Phase 2's final report, never at the Phase 1 boundary. (The
-release-checklist smoke test greps the pre-Phase-2 trace window for
-closure phrasings; the canonical phrase list lives there, not here —
-enumerating forbidden phrasings in a prompt primes the model toward
-them.)
+`/kenspc-task-implement` invocation: the wrap-up above announces Phase 1
+alone, and wording that reads as the entire invocation having finished
+belongs after Phase 2's final report. Why: a Phase 1 wrap-up phrased as if
+the whole workflow has finished causes the orchestrator (and the user) to
+treat the run as done and skip the unconditional review.
 
 ## Phase 2: Automatic code review
 
@@ -417,15 +409,8 @@ CUSTOM_INSTRUCTIONS construction:
      that the agent should treat as load-bearing context).
   4. Style preferences expressed in conversation (e.g., hobby pace,
      surgical fixes only, no scope creep).
-- If none of the four apply to this session, retain "N/A". The
-  `only when ... applicable` and N/A-fallback wording are intentional:
-  they avoid the agent inventing content to populate the field.
-
-Note: this construction guidance covers how the dispatching SKILL fills
-the CUSTOM_INSTRUCTIONS field value at dispatch time. The 5 reviewer
-agents (requirements / edge-case / quality / bug / test) each have a
-"CUSTOM INSTRUCTIONS" section in their body that is byte-identity
-locked across all 5 — that section is not edited here.
+- If none of the four apply to this session, retain "N/A" rather than
+  inventing content to populate the field.
 
 ### Step 2: Dispatch the review agents
 
@@ -697,8 +682,8 @@ context until the final report, where the agents' replies already are as
 their results — a table printed between dispatches is paid for a second
 time when Schema G prints it. The user following the run needs to know
 which agent returned, its counts, and where its report is; the fixed form,
-opening with the agent's name, is what the release checklist finds in the
-trace, as it finds the Phase 1 boundary lines.
+opening with the agent's name, is what a search over the trace finds, as it
+finds the Phase 1 boundary line.
 
 Print each of these lines as plain text, its own line, without the
 backticks this file sets it in, and print it as soon as its agent — or
@@ -820,8 +805,8 @@ wrote it, its command, exit code, and log path kept. A pointer such as
 "listed in full above", or a shortened cell, is not a rendering. Why: the
 final report is read alone. A headless run returns only the text after its
 last tool call, and an autopilot worker's report is that text, so a section
-left in an earlier message is missing from it; and the release checklist
-reads each log a Schema C row names. A final report that pointed back at
+left in an earlier message is missing from it; and a reader confirms a
+Schema C row by opening the log it names. A final report that pointed back at
 Step 5's Schema D left out its `## Checks run`, and one that shortened the
 test row's Detail dropped the log path the agent had given.
 

@@ -55,7 +55,9 @@ $ARGUMENTS format: REQUIREMENT [CUSTOM_INSTRUCTIONS]
   path to a requirements document (e.g., `./docs/requirements.md`, `PRD.md`).
 - CUSTOM_INSTRUCTIONS: optional additional constraints or preferences.
 
-If no arguments are provided, ask the user what they want to plan.
+If no arguments are provided, ask the user what they want to plan. In a
+session that cannot ask (a system reminder to work without stopping), the
+run ends: its last message says the requirement is missing.
 
 If the first token looks like a file path (starts with `./` or `/` or ends
 with `.md` / `.txt`), read that file and use its contents as the initial
@@ -214,7 +216,10 @@ framework loaded in Step 3:
 independent systems (e.g., "rebuild the entire backend" covering multiple
 services, schemas, and infrastructure), do not attempt a single plan. Stop
 the discussion, suggest decomposition, help identify natural module
-boundaries, then ask which module the user wants to plan first. Why: a
+boundaries, then ask which module the user wants to plan first. In a
+session that cannot ask (a system reminder to work without stopping), the
+run ends: its last message lists the suggested modules, for the user to
+plan one at a time. Why: a
 single plan that spans independent modules cannot satisfy DONE criteria for
 any of them.
 
